@@ -89,3 +89,36 @@ export function hsvToRgb({ h, s, v }: Hsv): Rgb {
     b: Math.round((part[2] + m) * 255),
   };
 }
+
+const CONTRAST_DARK = '#1a1a1a';
+const CONTRAST_LIGHT = '#ffffff';
+const CONTRAST_BACKDROP: Rgb = { r: 16, g: 20, b: 24 };
+
+function srgbLuminance({ r, g, b }: Rgb): number {
+  const lin = (v: number) => {
+    const c = v / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+function contrastRatio(a: number, b: number): number {
+  const hi = Math.max(a, b) + 0.05;
+  const lo = Math.min(a, b) + 0.05;
+  return hi / lo;
+}
+
+export function contrastText(color: string, backdrop: Rgb = CONTRAST_BACKDROP): string {
+  const parsed = parseHex(color);
+  if (!parsed) return CONTRAST_LIGHT;
+  const a = parsed.a;
+  const blended: Rgb = {
+    r: Math.round(parsed.r * a + backdrop.r * (1 - a)),
+    g: Math.round(parsed.g * a + backdrop.g * (1 - a)),
+    b: Math.round(parsed.b * a + backdrop.b * (1 - a)),
+  };
+  const lum = srgbLuminance(blended);
+  const dark = contrastRatio(lum, srgbLuminance(hex6ToRgb(CONTRAST_DARK)));
+  const light = contrastRatio(lum, srgbLuminance({ r: 255, g: 255, b: 255 }));
+  return dark >= light ? CONTRAST_DARK : CONTRAST_LIGHT;
+}

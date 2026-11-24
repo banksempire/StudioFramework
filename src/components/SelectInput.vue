@@ -4,6 +4,7 @@ import { useFallbackMobile } from '../composables/useFallbackMobile';
 import { kIsMobile } from '../composables/useWorkspace';
 import { createViewListenerBinder, hostViewOf, overlayRootOf } from '../lib/overlayHost';
 import type { PopupField, PopupOption, PopupValues } from '../types/popup';
+import { contrastText } from '../utils/color';
 import SvgIcon from './SvgIcon.vue';
 
 const props = defineProps<{
@@ -75,6 +76,17 @@ const triggerBlank = computed(() => currentIndex.value < 0 && props.field.trigge
 const triggerSwatch = computed(() => {
   if (props.field.triggerSwatch !== undefined) return props.field.triggerSwatch;
   return currentIndex.value >= 0 ? optionRows.value[currentIndex.value].option.swatch : undefined;
+});
+
+const fillStyle = computed(() => {
+  const swatch = triggerSwatch.value;
+  if (!props.field.triggerFill || !swatch) return undefined;
+  const color = contrastText(swatch);
+  return {
+    '--sf-select-fill': swatch,
+    color,
+    textShadow: color === '#ffffff' ? '0 1px 2px rgba(0, 0, 0, 0.8)' : 'none',
+  };
 });
 
 function optionId(index: number) {
@@ -254,7 +266,7 @@ onUnmounted(() => {
       },
       field.inputClass,
     ]"
-    :style="field.triggerFill && triggerSwatch ? { '--sf-select-fill': triggerSwatch } : undefined"
+    :style="fillStyle"
     role="combobox"
     :aria-expanded="open"
     aria-haspopup="listbox"
