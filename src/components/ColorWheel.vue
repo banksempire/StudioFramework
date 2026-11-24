@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { copyTextToClipboard } from '../lib/clipboard';
 import { createViewListenerBinder } from '../lib/overlayHost';
-import { hsvToRgb, parseHex, rgbToHsv, toColorHex } from '../utils/color';
+import { contrastText, hsvToRgb, parseHex, rgbToHsv, toColorHex } from '../utils/color';
 
 const props = withDefaults(
   defineProps<{
@@ -217,13 +217,6 @@ function pickScheme(id: string) {
   schemeOpen.value = false;
 }
 
-function chipText(hex: string): string {
-  const rgb = parseHex(hex);
-  if (!rgb) return '#ffffff';
-  const lum = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255;
-  return lum > 0.6 ? '#1a1a1a' : '#ffffff';
-}
-
 function copyVariant(hex: string) {
   void copyTextToClipboard(hex, schemeRoot.value ?? discEl.value);
 }
@@ -338,7 +331,7 @@ onBeforeUnmount(() => schemeBinding.release());
         type="button"
         class="sf-color-scheme-chip"
         :class="{ 'sf-color-scheme-chip--base': i === baseIndex }"
-        :style="{ background: x.hex, color: chipText(x.hex) }"
+        :style="{ background: x.hex, color: contrastText(x.hex) }"
         @click="copyVariant(x.hex)"
       >
         {{ x.hex }}

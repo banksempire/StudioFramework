@@ -12,6 +12,7 @@
     "check:bulklist": "node scripts/check-bulklist.cjs",
     "check:clipboard": "node scripts/check-clipboard.cjs",
     "check:colorwheel": "node scripts/check-color-wheel.cjs",
+    "check:contrast": "node --experimental-strip-types scripts/check-contrast-text.ts",
     "check:corners": "node scripts/check-corners.cjs",
     "check:debug": "node scripts/check-debug.cjs",
     "check:dialog": "node scripts/check-dialog.cjs",
