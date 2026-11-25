@@ -12,6 +12,7 @@ const props = withDefaults(
     variant?: string;
     items?: MenuNodeDef[];
     disabled?: boolean;
+    weight?: number;
   }>(),
   { items: () => [] },
 );
@@ -23,6 +24,8 @@ const open = ref(false);
 const variantClass = computed(() =>
   props.variant && props.variant !== 'default' ? `sf-dialog-btn--${props.variant}` : undefined,
 );
+
+const weightStyle = computed(() => (props.weight ? { '--sf-btn-grow': String(props.weight) } : undefined));
 </script>
 
 <template>
@@ -38,13 +41,16 @@ const variantClass = computed(() =>
       <button
         class="sf-dialog-btn sf-panel-btn"
         :class="variantClass"
+        :style="weightStyle"
         type="button"
         :disabled="props.disabled"
         :title="props.title"
         @click="toggle"
       >
-        <Icon v-if="props.icon" :icon="props.icon" />
-        <span>{{ props.label }}</span>
+        <span class="sf-dialog-btn-inner">
+          <Icon v-if="props.icon" :icon="props.icon" />
+          <span>{{ props.label }}</span>
+        </span>
       </button>
     </template>
   </Menu>
@@ -52,12 +58,15 @@ const variantClass = computed(() =>
     v-else
     class="sf-dialog-btn sf-panel-btn"
     :class="variantClass"
+    :style="weightStyle"
     type="button"
     :disabled="props.disabled"
     :title="props.title"
     @click="emit('press')"
   >
-    <Icon v-if="props.icon" :icon="props.icon" />
-    <span>{{ props.label }}</span>
+    <span class="sf-dialog-btn-inner">
+      <Icon v-if="props.icon" :icon="props.icon" />
+      <span>{{ props.label }}</span>
+    </span>
   </button>
 </template>

@@ -80,16 +80,19 @@ const ARTIFACT_DIR = path.join(__dirname, 'artifacts');
   const btnRow = leftPanel.locator('.sf-pc-btn-row');
   report('buttonRow renders in the Library panel', (await btnRow.count()) === 1);
   const rowButtons = btnRow.locator('.sf-dialog-btn');
-  report('buttonRow renders all three buttons in one row', (await rowButtons.count()) === 3);
+  report('buttonRow renders both buttons in one row', (await rowButtons.count()) === 2);
   const boxA = await rowButtons.nth(0).boundingBox();
   const boxB = await rowButtons.nth(1).boundingBox();
+  const shareA = boxA && boxB ? boxA.width / (boxA.width + boxB.width) : 0;
   report(
-    'buttonRow buttons sit side by side',
+    'buttonRow weights split the width 6:4 incl. the menu-wrapped button',
     boxA !== null &&
       boxB !== null &&
       Math.abs(boxA.y - boxB.y) < 2 &&
-      (boxA.x + boxA.width <= boxB.x + 0.5 || boxB.x + boxB.width <= boxA.x + 0.5),
-    JSON.stringify([boxA, boxB]),
+      (boxA.x + boxA.width <= boxB.x + 0.5 || boxB.x + boxB.width <= boxA.x + 0.5) &&
+      shareA > 0.585 &&
+      shareA < 0.615,
+    `shareA=${shareA.toFixed(3)} boxes=${JSON.stringify([boxA, boxB])}`,
   );
   await rowButtons.nth(0).click();
   await page.waitForTimeout(300);
@@ -98,12 +101,6 @@ const ARTIFACT_DIR = path.join(__dirname, 'artifacts');
     (await leftPanel.locator('.sf-banner').first().textContent())?.includes('row action A fired') === true,
   );
   await rowButtons.nth(1).click();
-  await page.waitForTimeout(300);
-  report(
-    'accent row button fires its action',
-    (await leftPanel.locator('.sf-banner').first().textContent())?.includes('row action B fired') === true,
-  );
-  await rowButtons.nth(2).click();
   await page.waitForSelector('.sf-menu-pop', { timeout: 5000 });
   report('row button with per-spec bind opens its menu', await visible('.sf-menu-pop'));
   await page.keyboard.press('Escape');

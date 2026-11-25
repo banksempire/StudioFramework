@@ -230,6 +230,7 @@ interface ButtonRowButton {
   disabled?: boolean;
   items: MenuNodeDef[];
   action?: string;
+  weight?: number;
 }
 
 const buttonRowButtons = computed<ButtonRowButton[]>(() =>
@@ -257,6 +258,7 @@ const buttonRowButtons = computed<ButtonRowButton[]>(() =>
       variant: spec.variant,
       items,
       action: spec.action,
+      weight: spec.weight,
     };
   }),
 );
@@ -383,6 +385,7 @@ function onNodeClick(node: TreeNode) {
         :variant="btn.variant"
         :items="btn.items"
         :disabled="btn.disabled"
+        :weight="btn.weight"
         @press="emitAction(btn.action)"
         @select="(item) => emitAction(btn.action, item)"
       />

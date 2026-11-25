@@ -1318,17 +1318,15 @@
                         "buttons": [
                           {
                             "label": "Row Action A",
-                            "action": "demo-row-a"
-                          },
-                          {
-                            "label": "Row Action B",
-                            "variant": "accent",
-                            "action": "demo-row-b"
+                            "action": "demo-row-a",
+                            "weight": 6
                           },
                           {
                             "label": "Row Menu",
+                            "variant": "accent",
                             "bind": "demo-menu",
-                            "action": "demo-menu-pick"
+                            "action": "demo-menu-pick",
+                            "weight": 4
                           }
                         ]
                       }

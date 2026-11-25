@@ -883,9 +883,20 @@ body.sf-dragging-row * {
   gap: 8px;
 }
 
-.sf-pc-btn-row > * {
-  flex: 1 1 0;
+.sf-pc-btn-row .sf-dialog-btn {
+  display: block;
+  flex: var(--sf-btn-grow, 1) 1 0px;
   min-width: 0;
+  padding: 0;
+}
+
+.sf-pc-btn-row .sf-dialog-btn .sf-dialog-btn-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  padding: 5px 14px;
 }
 
 .sf-pc-text {

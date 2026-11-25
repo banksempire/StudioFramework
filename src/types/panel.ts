@@ -192,6 +192,7 @@ export interface PanelButtonSpec {
   disabled?: boolean;
   items?: MenuNodeDef[];
   bind?: string;
+  weight?: number;
 }
 
 export type PanelComponentBase =

@@ -94,6 +94,7 @@ function toButtonSpec(v: unknown, path: string): PanelButtonSpec {
         ? undefined
         : needArray(r.items, `${path}.items`).map((m, i) => toMenuNode(m, `${path}.items[${i}]`)),
     bind: optString(r.bind, `${path}.bind`),
+    weight: optInt(r.weight, `${path}.weight`),
   };
 }
 
