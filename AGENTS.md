@@ -110,7 +110,7 @@ Opening any framework app with `?debug` in the URL enables debug mode: the frame
 
 ## Icons
 
-Icon additions go to `SvgIcon.vue` and stay generic even when motivated by a product (e.g. `sort` + `⏰` were added for scheduler UIs). Geometry conventions are enforced by suites: this repo's `check:utils` asserts a demo util icon fills the 24×24 viewBox (≥18 wide, ≥16 tall, centered); docker-icon geometry is asserted by pi-agent-studio's `check:dockericons`.
+Icon additions go to `SvgIcon.vue` and stay generic even when motivated by a product (e.g. `sort` + `⏰` were added for scheduler UIs). Geometry conventions are enforced by suites: this repo's `check:utils` asserts a demo util icon fills the 24×24 viewBox (≥18 wide, ≥16 tall, centered); docker-icon geometry is asserted by pi-agent-studio's `check:dockericons`. Stacked/repeated stroke glyphs (done-all ticks, multi-lines) must offset the copies perpendicular to the stroke's long-arm direction — offsets parallel to the stroke make every copy land on the same line and paint as one merged stroke (a triple-tick drafted along the arm direction read as a single slash; the fix offsets along the perpendicular).
 
 ## Biome — repo-specific `.vue` overrides
 
