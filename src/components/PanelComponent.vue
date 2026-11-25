@@ -6,8 +6,11 @@ import type { MenuNodeDef } from '../types/layout';
 
 import type {
   ButtonData,
+  ButtonVariant,
+  IconDef,
   PanelAction,
   PanelBannerData,
+  PanelButtonSpec,
   PanelComponent,
   PanelHeaderData,
   PanelListData,
@@ -212,6 +215,52 @@ const buttonData = computed(() => {
   };
 });
 
+const buttonRowSpecs = computed<PanelButtonSpec[]>(() => {
+  if (props.component.type !== 'buttonRow') return [];
+  const b = bound.value;
+  if (Array.isArray(b)) return b as PanelButtonSpec[];
+  return props.component.buttons ?? [];
+});
+
+interface ButtonRowButton {
+  label: string;
+  icon?: IconDef;
+  title?: string;
+  variant?: ButtonVariant;
+  disabled?: boolean;
+  items: MenuNodeDef[];
+  action?: string;
+}
+
+const buttonRowButtons = computed<ButtonRowButton[]>(() =>
+  buttonRowSpecs.value.map((spec) => {
+    let items: MenuNodeDef[] = spec.items ?? [];
+    let data: ButtonData | undefined;
+    if (spec.bind) {
+      const getter = getPanelData(spec.bind);
+      if (!getter) {
+        if (!warned.has(spec.bind)) {
+          warned.add(spec.bind);
+          console.warn(`[sf] panel data "${spec.bind}" is not registered`);
+        }
+      } else {
+        const v = getter();
+        if (Array.isArray(v)) items = v;
+        else if (v && typeof v === 'object') data = v as ButtonData;
+      }
+    }
+    return {
+      label: data?.label ?? spec.label,
+      icon: data?.icon ?? spec.icon,
+      title: data?.title ?? spec.title,
+      disabled: data?.disabled ?? spec.disabled,
+      variant: spec.variant,
+      items,
+      action: spec.action,
+    };
+  }),
+);
+
 const textData = computed(() => {
   if (props.component.type !== 'text') return '';
   return typeof bound.value === 'string' ? bound.value : props.component.text;
@@ -323,6 +372,21 @@ function onNodeClick(node: TreeNode) {
       @press="emitAction(buttonAction)"
       @select="(item) => emitAction(buttonAction, item)"
     />
+
+    <div v-else-if="component.type === 'buttonRow'" class="sf-pc-btn-row">
+      <PanelButton
+        v-for="(btn, i) in buttonRowButtons"
+        :key="i"
+        :label="btn.label"
+        :icon="btn.icon"
+        :title="btn.title"
+        :variant="btn.variant"
+        :items="btn.items"
+        :disabled="btn.disabled"
+        @press="emitAction(btn.action)"
+        @select="(item) => emitAction(btn.action, item)"
+      />
+    </div>
 
     <div v-else-if="component.type === 'tree'" class="sf-pc-tree">
       <div v-if="flatTree.length === 0 && component.empty" class="sf-empty">{{ component.empty }}</div>

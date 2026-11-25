@@ -75,6 +75,38 @@ let browser = null;
   );
   report('fallback copy produced no page errors', errors.length === 0, errors.join(' | '));
 
+  await page.evaluate(() => {
+    window.__clipWrites = [];
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: (t) => {
+          window.__clipWrites.push(t);
+          return Promise.resolve();
+        },
+      },
+      configurable: true,
+    });
+  });
+  await page.click('.sf-docker-app[title="Library"]');
+  await page.waitForTimeout(400);
+  const demoRow = page.locator('.kv-row[data-key="Name"]');
+  report('demo Name row renders in the Library panel', (await demoRow.count()) === 1);
+  const preview = await demoRow.getAttribute('title');
+  report(
+    'click-to-copy preview shows key: value, never the tooltip title',
+    preview === 'Click to copy: Name: demo',
+    `${preview}`,
+  );
+  await demoRow.click();
+  await page.waitForFunction(() => (window.__clipWrites ?? []).length === 1);
+  const demoCopy = await page.evaluate(() => window.__clipWrites[0]);
+  report(
+    'title-carrying rows copy key: value, not the tooltip',
+    demoCopy === 'Name: demo',
+    JSON.stringify(demoCopy),
+  );
+  report('regression copy produced no page errors', errors.length === 0, errors.join(' | '));
+
   process.exitCode = isFailed() ? 1 : 0;
   console.log(process.exitCode ? '\nCHECKS FAILED' : '\nALL CHECKS PASSED');
 })()

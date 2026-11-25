@@ -878,6 +878,16 @@ body.sf-dragging-row * {
   margin-top: 10px;
 }
 
+.sf-pc-btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sf-pc-btn-row > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 .sf-pc-text {
   display: block;
   padding: 2px 0;

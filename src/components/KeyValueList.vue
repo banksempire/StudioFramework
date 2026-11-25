@@ -13,7 +13,7 @@ const rootEl = ref<HTMLElement | null>(null);
 let copyTimer: number | undefined;
 
 function copyRow(item: KeyValueItem, index: number) {
-  const text = `${item.key}: ${item.title ?? item.value ?? ''}`;
+  const text = `${item.key}: ${item.value ?? ''}`;
   const done = () => {
     copiedIndex.value = index;
     if (copyTimer) clearTimeout(copyTimer);
@@ -27,7 +27,7 @@ function copyRow(item: KeyValueItem, index: number) {
 }
 
 function copyTitle(item: KeyValueItem): string {
-  return `Click to copy: ${item.key}: ${item.title ?? item.value ?? ''}`;
+  return `Click to copy: ${item.key}: ${item.value ?? ''}`;
 }
 </script>
 

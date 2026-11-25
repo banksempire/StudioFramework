@@ -76,6 +76,34 @@ const ARTIFACT_DIR = path.join(__dirname, 'artifacts');
     (await page.locator('.sf-panel--left input[type="datetime-local"]').count()) > 0,
   );
 
+  const leftPanel = page.locator('.sf-panel--left').first();
+  const btnRow = leftPanel.locator('.sf-pc-btn-row');
+  report('buttonRow renders in the Library panel', (await btnRow.count()) === 1);
+  const rowButtons = btnRow.locator('.sf-dialog-btn');
+  report('buttonRow renders both buttons in one row', (await rowButtons.count()) === 2);
+  const boxA = await rowButtons.nth(0).boundingBox();
+  const boxB = await rowButtons.nth(1).boundingBox();
+  report(
+    'buttonRow buttons sit side by side',
+    boxA !== null &&
+      boxB !== null &&
+      Math.abs(boxA.y - boxB.y) < 2 &&
+      (boxA.x + boxA.width <= boxB.x + 0.5 || boxB.x + boxB.width <= boxA.x + 0.5),
+    JSON.stringify([boxA, boxB]),
+  );
+  await rowButtons.nth(0).click();
+  await page.waitForTimeout(300);
+  report(
+    'plain row button fires its action',
+    (await leftPanel.locator('.sf-banner').first().textContent())?.includes('row action A fired') === true,
+  );
+  await rowButtons.nth(1).click();
+  await page.waitForTimeout(300);
+  report(
+    'accent row button fires its action',
+    (await leftPanel.locator('.sf-banner').first().textContent())?.includes('row action B fired') === true,
+  );
+
   await page.click('.sf-docker-app[title="Explorer"]');
   await page.waitForTimeout(300);
 

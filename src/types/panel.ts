@@ -183,6 +183,17 @@ export interface ButtonData {
   title?: string;
 }
 
+export interface PanelButtonSpec {
+  label: string;
+  icon?: IconDef;
+  action?: string;
+  variant?: ButtonVariant;
+  title?: string;
+  disabled?: boolean;
+  items?: MenuNodeDef[];
+  bind?: string;
+}
+
 export type PanelComponentBase =
   | { type: 'text'; text: string; muted?: boolean; bind?: string }
   | {
@@ -207,6 +218,7 @@ export type PanelComponentBase =
       items?: MenuNodeDef[];
       bind?: string;
     }
+  | { type: 'buttonRow'; buttons?: PanelButtonSpec[]; bind?: string }
   | {
       type: 'tree';
       nodes?: TreeNode[];

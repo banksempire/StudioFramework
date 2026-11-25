@@ -12,6 +12,7 @@ import type {
   DotTone,
   IconDef,
   KeyValueItem,
+  PanelButtonSpec,
   PanelComponent,
   PanelComponentBase,
   PanelH1,
@@ -75,10 +76,32 @@ function toIcon(v: unknown, path: string): IconDef | undefined {
   fail(path, 'icon must be a string (unicode char) or { "type": "image", "url": "..." }');
 }
 
+function toButtonSpec(v: unknown, path: string): PanelButtonSpec {
+  const r = needRecord(v, path);
+  const variant = optString(r.variant, `${path}.variant`);
+  if (variant !== undefined && !(BUTTON_VARIANTS as readonly string[]).includes(variant)) {
+    fail(`${path}.variant`, `unknown variant "${variant}"`);
+  }
+  return {
+    label: needString(r.label, `${path}.label`),
+    icon: toIcon(r.icon, `${path}.icon`),
+    action: optString(r.action, `${path}.action`),
+    variant: variant as PanelButtonSpec['variant'],
+    title: optString(r.title, `${path}.title`),
+    disabled: optBool(r.disabled, `${path}.disabled`),
+    items:
+      r.items === undefined
+        ? undefined
+        : needArray(r.items, `${path}.items`).map((m, i) => toMenuNode(m, `${path}.items[${i}]`)),
+    bind: optString(r.bind, `${path}.bind`),
+  };
+}
+
 const COMPONENT_TYPES = [
   'text',
   'input',
   'button',
+  'buttonRow',
   'tree',
   'keyValueList',
   'list',
@@ -386,6 +409,16 @@ function toComponent(v: unknown, path: string): PanelComponent {
       };
       break;
     }
+    case 'buttonRow':
+      base = {
+        type,
+        buttons:
+          r.buttons === undefined
+            ? undefined
+            : needArray(r.buttons, `${path}.buttons`).map((b, i) => toButtonSpec(b, `${path}.buttons[${i}]`)),
+        bind,
+      };
+      break;
     case 'component':
       base = {
         type,

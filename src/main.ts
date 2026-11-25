@@ -506,6 +506,12 @@ function onAction(e: FrameworkAction) {
       if (data?.level) demo.level = data.level;
       break;
     }
+    case 'demo-row-a':
+      demo.note = 'row action A fired';
+      break;
+    case 'demo-row-b':
+      demo.note = 'row action B fired';
+      break;
     case 'demo-tree-node': {
       const id = String((e.payload as TreeNode | undefined)?.id ?? '');
       if (demo.treeChecked.has(id)) demo.treeChecked.delete(id);
