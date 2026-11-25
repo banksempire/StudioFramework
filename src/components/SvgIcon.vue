@@ -197,6 +197,13 @@ const ICONS: Record<string, IconSpec> = {
   '✓': {
     paths: [{ d: 'M20 6L9 17l-5-5' }],
   },
+  checks: {
+    paths: [
+      { d: 'M15.25 4L6.25 13l-4.5-4.5' },
+      { d: 'M18.75 7.5L9.75 16.5l-4.5-4.5' },
+      { d: 'M22.25 11L13.25 20l-4.5-4.5' },
+    ],
+  },
   '●': {
     paths: [{ d: 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0', filled: true }],
   },
