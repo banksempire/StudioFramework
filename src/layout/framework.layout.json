@@ -1324,6 +1324,11 @@
                             "label": "Row Action B",
                             "variant": "accent",
                             "action": "demo-row-b"
+                          },
+                          {
+                            "label": "Row Menu",
+                            "bind": "demo-menu",
+                            "action": "demo-menu-pick"
                           }
                         ]
                       }

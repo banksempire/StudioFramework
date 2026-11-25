@@ -1247,6 +1247,32 @@
                     "label": "Change Demo",
                     "bind": "demo-menu",
                     "action": "demo-menu-pick"
+                  },
+                  {
+                    "id": "lib-btn-row",
+                    "title": "Button Row",
+                    "heading": 3,
+                    "components": [
+                      {
+                        "type": "buttonRow",
+                        "buttons": [
+                          {
+                            "label": "Row Action A",
+                            "action": "demo-row-a"
+                          },
+                          {
+                            "label": "Row Action B",
+                            "variant": "accent",
+                            "action": "demo-row-b"
+                          },
+                          {
+                            "label": "Row Menu",
+                            "bind": "demo-menu",
+                            "action": "demo-menu-pick"
+                          }
+                        ]
+                      }
+                    ]
                   }
                 ]
               }

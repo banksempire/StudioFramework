@@ -80,7 +80,7 @@ const ARTIFACT_DIR = path.join(__dirname, 'artifacts');
   const btnRow = leftPanel.locator('.sf-pc-btn-row');
   report('buttonRow renders in the Library panel', (await btnRow.count()) === 1);
   const rowButtons = btnRow.locator('.sf-dialog-btn');
-  report('buttonRow renders both buttons in one row', (await rowButtons.count()) === 2);
+  report('buttonRow renders all three buttons in one row', (await rowButtons.count()) === 3);
   const boxA = await rowButtons.nth(0).boundingBox();
   const boxB = await rowButtons.nth(1).boundingBox();
   report(
@@ -103,6 +103,12 @@ const ARTIFACT_DIR = path.join(__dirname, 'artifacts');
     'accent row button fires its action',
     (await leftPanel.locator('.sf-banner').first().textContent())?.includes('row action B fired') === true,
   );
+  await rowButtons.nth(2).click();
+  await page.waitForSelector('.sf-menu-pop', { timeout: 5000 });
+  report('row button with per-spec bind opens its menu', await visible('.sf-menu-pop'));
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(200);
+  report('row menu closes on escape', !(await visible('.sf-menu-pop')));
 
   await page.click('.sf-docker-app[title="Explorer"]');
   await page.waitForTimeout(300);
