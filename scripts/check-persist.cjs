@@ -237,6 +237,25 @@ function projectMinHeight() {
       near(await panelWidth(page, 'left'), wLeft1) && near(await panelWidth(page, 'right'), wRight1),
     );
 
+    const defOnly = await page.evaluate(async () => {
+      const api = window.__sfWorkspace;
+      const ids = Object.keys(api.tabDefs);
+      const id = ids.find((k) => api.tabDefs[k]?.label === 'Table') ?? ids[0];
+      if (!id || !api.tabDefs[id]) return null;
+      api.tabDefs[id] = { ...api.tabDefs[id], label: 'Renamed tab' };
+      await new Promise((r) => setTimeout(r, 900));
+      let snap = null;
+      try {
+        snap = JSON.parse(localStorage.getItem('sf.workspace.layout') || 'null');
+      } catch {}
+      return { id, persisted: snap?.defs?.[id]?.label ?? null };
+    });
+    report(
+      'a tabDefs-only mutation persists without a roots change',
+      defOnly !== null && defOnly.persisted === 'Renamed tab',
+      JSON.stringify(defOnly),
+    );
+
     report('no console/page errors', errors.length === 0, errors.join(' | '));
   } finally {
     await finish(browser, serverProc, isFailed(), 'PERSIST CHECKS');

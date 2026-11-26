@@ -398,6 +398,45 @@ const { ensureServer, openApp, makeReporter, finish } = require('./lib/ui-test.c
     await delay(150);
     report('the title bar close button closes the popup', (await page.locator('.sf-dialog').count()) === 0);
 
+    await page.locator('.sf-dialog-demo-open-panel').click();
+    await delay(200);
+    await page.locator('.sf-dialog .sf-form-field[data-field="pbusy"] .sf-switch').click();
+    await delay(200);
+    report(
+      'busy popup: the header close button is disabled while busy',
+      (await page.locator('.sf-dialog-close').getAttribute('disabled')) !== null,
+    );
+    await page.evaluate(() => document.querySelector('.sf-dialog-close')?.click());
+    await delay(150);
+    report(
+      'busy popup: clicking the header close button does not dismiss a busy dialog',
+      (await page.locator('.sf-dialog').count()) === 1,
+    );
+    await page.keyboard.press('Escape');
+    await delay(150);
+    report(
+      'busy popup: escape does not dismiss a busy dialog',
+      (await page.locator('.sf-dialog').count()) === 1,
+    );
+    await page.mouse.click(8, 8);
+    await delay(150);
+    report(
+      'busy popup: the backdrop does not dismiss a busy dialog',
+      (await page.locator('.sf-dialog').count()) === 1,
+    );
+    await page.locator('.sf-dialog .sf-form-field[data-field="pbusy"] .sf-switch').click();
+    await delay(200);
+    report(
+      'busy popup: the close button re-enables once busy clears',
+      (await page.locator('.sf-dialog-close').getAttribute('disabled')) === null,
+    );
+    await page.locator('.sf-dialog-close').click();
+    await delay(150);
+    report(
+      'busy popup: the header close button works once busy clears',
+      (await page.locator('.sf-dialog').count()) === 0,
+    );
+
     report('desktop: no page errors', errors.length === 0, errors.slice(0, 3).join(' | '));
 
     const panelBarBg = await page.evaluate(() => {

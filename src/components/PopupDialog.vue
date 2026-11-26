@@ -160,6 +160,7 @@ defineExpose({ validate });
     lock-height
     :close-on-backdrop="!disableClose && !busy"
     :close-on-escape="!disableClose && !busy"
+    :close-on-button="!disableClose && !busy"
     @update:open="(v) => emit('update:open', v)"
     @close="onCancel(); onClose()"
   >

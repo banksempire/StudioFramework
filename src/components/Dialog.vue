@@ -12,6 +12,7 @@ const props = withDefaults(
     narrow?: boolean;
     closeOnBackdrop?: boolean;
     closeOnEscape?: boolean;
+    closeOnButton?: boolean;
   }>(),
   {
     wide: false,
@@ -19,6 +20,7 @@ const props = withDefaults(
     narrow: false,
     closeOnBackdrop: true,
     closeOnEscape: true,
+    closeOnButton: true,
   },
 );
 
@@ -111,7 +113,13 @@ onUnmounted(unbindKeyView);
       >
         <header class="sf-dialog-head">
           <span class="sf-dialog-title">{{ props.title }}</span>
-          <button type="button" class="sf-dialog-close" title="Close" @click="close">
+          <button
+            type="button"
+            class="sf-dialog-close"
+            title="Close"
+            :disabled="!props.closeOnButton"
+            @click="close"
+          >
             <SvgIcon name="✕" />
           </button>
         </header>
@@ -205,6 +213,17 @@ onUnmounted(unbindKeyView);
   .sf-dialog-close:hover {
     box-shadow: inset 0 0 0 999px var(--sf-hover-overlay);
     color: var(--sf-text-on-accent);
+  }
+}
+
+.sf-dialog-close:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .sf-dialog-close:disabled:hover {
+    box-shadow: none;
   }
 }
 

@@ -16,6 +16,7 @@ const panelValues = ref<PopupValues>({
   pmode: 'fast',
   pstep: 10,
   psearch: '',
+  pbusy: false,
 });
 
 const panelDoc: PopupDocument = {
@@ -69,6 +70,7 @@ const panelDoc: PopupDocument = {
               shorthand: true,
             },
             { key: 'pping', type: 'button', label: 'Ping', action: 'ping-demo' },
+            { key: 'pbusy', type: 'switch', label: 'Busy' },
             {
               key: 'psearch',
               type: 'search',
@@ -262,6 +264,7 @@ function save() {
       v-model:open="panelOpen"
       :doc="panelDoc"
       :values="panelValues"
+      :busy="!!panelValues.pbusy"
       @update:values="(v) => (panelValues = v)"
       @action="onPanelAction"
     >

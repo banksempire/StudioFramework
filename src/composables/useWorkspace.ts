@@ -1080,6 +1080,7 @@ export function useWorkspace(def: WorkspaceDef, opts?: { mobile?: Ref<boolean> }
     saveTimer = setTimeout(saveAutoSnapshot, 400);
   };
   watch(() => state.roots, scheduleAutoSave, { deep: true });
+  watch(tabDefs, scheduleAutoSave, { deep: true });
   window.addEventListener('beforeunload', saveAutoSnapshot);
   window.addEventListener('pagehide', () => {
     saveAutoSnapshot();
