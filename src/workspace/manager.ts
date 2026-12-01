@@ -153,6 +153,7 @@ async function refreshWorkspaces(): Promise<void> {
     if (seq === refreshSeq) {
       metas.value = list;
       listEverLoaded = true;
+      if (notice.value?.tone === 'error') notice.value = null;
     }
   } catch (e) {
     if (seq === refreshSeq) {

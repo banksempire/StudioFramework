@@ -118,6 +118,32 @@ const REFRESH_BTN = '.sf-subsection-util[title="Refresh the workspace list"]';
     'refresh drops rows removed behind its back and restores the empty hint',
     (await wsItem('Foreign Save').count()) === 0 && (await page.locator(`${PANEL} .sf-empty`).isVisible()),
   );
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('sf.workspaces') || '[]');
+    saved.push({
+      id: 'broken-ws',
+      name: 'Broken Save',
+      savedAt: Date.now(),
+      snapshot: { version: 1, rootDir: null, roots: [{ ratio: 1, node: {} }] },
+    });
+    localStorage.setItem('sf.workspaces', JSON.stringify(saved));
+  });
+  await page.click(REFRESH_BTN);
+  await page.waitForSelector('.sf-banner--error', { timeout: 5000 });
+  const bannerText = (await page.locator('.sf-banner--error').textContent()) ?? '';
+  report(
+    'refresh surfaces a storage failure as the error banner',
+    bannerText.includes('Could not load workspaces'),
+  );
+  await page.evaluate(() => {
+    localStorage.setItem('sf.workspaces', '[]');
+  });
+  await page.click(REFRESH_BTN);
+  await page.waitForSelector('.sf-banner--error', { state: 'detached', timeout: 5000 });
+  report(
+    'a successful refresh clears a standing error banner and restores the empty hint',
+    await page.locator(`${PANEL} .sf-empty`).isVisible(),
+  );
   report('no page errors after the refresh round-trip', errors.length === 0, errors.join('; ').slice(0, 300));
 
   await page.evaluate(() => {
