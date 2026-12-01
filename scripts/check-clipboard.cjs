@@ -105,6 +105,25 @@ let browser = null;
     demoCopy === 'Name: demo',
     JSON.stringify(demoCopy),
   );
+
+  const pathRow = page.locator('.kv-row[data-key="Path"]');
+  const pathPreview = await pathRow.getAttribute('title');
+  report(
+    'copy override shows the full text in the hover preview',
+    pathPreview === 'Click to copy: Path: /var/log/studio-framework/demo-run-42.log',
+    `${pathPreview}`,
+  );
+  const pathDisplay = (await pathRow.locator('.kv-value').textContent()) ?? '';
+  report('copy override keeps the truncated display value', pathDisplay.includes('…'), pathDisplay);
+  await pathRow.click();
+  await page.waitForFunction(() => (window.__clipWrites ?? []).length === 2);
+  const pathCopy = await page.evaluate(() => window.__clipWrites[1]);
+  report(
+    'copy override puts the full text on the clipboard, not the truncated display',
+    pathCopy === 'Path: /var/log/studio-framework/demo-run-42.log',
+    JSON.stringify(pathCopy),
+  );
+  report('copy override produced no page errors', errors.length === 0, errors.join(' | '));
   report('regression copy produced no page errors', errors.length === 0, errors.join(' | '));
 
   process.exitCode = isFailed() ? 1 : 0;

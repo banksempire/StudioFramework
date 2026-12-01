@@ -32,6 +32,7 @@ export interface KeyValueItem {
   header?: boolean;
   indent?: number;
   title?: string;
+  copy?: string;
 }
 
 export type DotTone = 'muted' | 'ok' | 'ok-pulse' | 'err' | 'warn' | 'accent';

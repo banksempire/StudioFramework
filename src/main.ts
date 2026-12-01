@@ -335,6 +335,7 @@ registerPanelData('demo-kv', () => [
   { key: 'General', header: true },
   { key: 'Name', value: 'demo', indent: 1, title: 'full-demo-name' },
   { key: 'Owner', value: 'framework', indent: 1 },
+  { key: 'Path', value: '/var/…/demo.log', indent: 1, copy: '/var/log/studio-framework/demo-run-42.log' },
   { key: 'Limits', header: true },
   { key: 'CPU', value: '2', indent: 1 },
   { key: 'Memory', value: '4 GiB', indent: 1 },
