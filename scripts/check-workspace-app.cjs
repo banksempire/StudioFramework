@@ -5,6 +5,7 @@ const WS = '.sf-workspace';
 const PANEL = '[data-sub-body="ws-list"]';
 const SAVE_BTN = '.sf-subsection-util[title="Save the current layout as a workspace"]';
 const IMPORT_BTN = '.sf-subsection-util[title="Import a workspace profile from a file"]';
+const REFRESH_BTN = '.sf-subsection-util[title="Refresh the workspace list"]';
 
 (async () => {
   const serverProc = await ensureServer();
@@ -77,6 +78,47 @@ const IMPORT_BTN = '.sf-subsection-util[title="Import a workspace profile from a
     'initial layout: single tile with 5 demo tabs',
     (await tileCount()) === 1 && (await tileTabs(0)).length === 5,
   );
+
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('sf.workspaces') || '[]');
+    saved.push({
+      id: 'foreign-ws',
+      name: 'Foreign Save',
+      savedAt: Date.now(),
+      snapshot: {
+        version: 1,
+        rootDir: null,
+        roots: [
+          {
+            ratio: 1,
+            node: { kind: 'tile', tabs: ['framework-ts'], activeId: 'framework-ts' },
+          },
+        ],
+      },
+    });
+    localStorage.setItem('sf.workspaces', JSON.stringify(saved));
+  });
+  report('foreign save stays invisible until refreshed', (await wsItem('Foreign Save').count()) === 0);
+  await page.evaluate(() => {
+    window.__sfCheckNoReload = true;
+  });
+  await page.click(REFRESH_BTN);
+  await page.waitForTimeout(300);
+  report('refresh pulls the foreign save into the list', (await wsItem('Foreign Save').count()) === 1);
+  report(
+    'refresh updates the list without a page reload',
+    await page.evaluate(() => window.__sfCheckNoReload === true),
+  );
+  await page.evaluate(() => {
+    localStorage.setItem('sf.workspaces', '[]');
+  });
+  await page.click(REFRESH_BTN);
+  await page.waitForTimeout(300);
+  report(
+    'refresh drops rows removed behind its back and restores the empty hint',
+    (await wsItem('Foreign Save').count()) === 0 && (await page.locator(`${PANEL} .sf-empty`).isVisible()),
+  );
+  report('no page errors after the refresh round-trip', errors.length === 0, errors.join('; ').slice(0, 300));
 
   await page.evaluate(() => {
     const dt = new DataTransfer();

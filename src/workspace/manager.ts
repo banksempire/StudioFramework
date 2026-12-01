@@ -9,6 +9,7 @@ import type { NodeSnapshot, WorkspaceSnapshot } from './snapshots';
 export const WORKSPACE_ITEM_ACTION = 'sf-workspace';
 export const WORKSPACE_SAVE_UTILITY = 'sf-save-workspace';
 export const WORKSPACE_IMPORT_UTILITY = 'sf-import-workspace';
+export const WORKSPACE_REFRESH_UTILITY = 'sf-refresh-workspaces';
 export const WORKSPACE_LIST_BIND = 'workspace-list';
 export const WORKSPACE_BANNER_BIND = 'workspace-banner';
 
@@ -397,6 +398,11 @@ export function handleWorkspaceImportUtility(): boolean {
 export function handleWorkspaceSaveUtility(): boolean {
   if (!boundApi) return false;
   void saveCurrentWorkspace();
+  return true;
+}
+
+export function handleWorkspaceRefreshUtility(): boolean {
+  void refreshWorkspaces();
   return true;
 }
 

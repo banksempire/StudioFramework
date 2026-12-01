@@ -25,6 +25,11 @@
                   "id": "sf-import-workspace",
                   "icon": "↓",
                   "tooltip": "Import a workspace profile from a file"
+                },
+                {
+                  "id": "sf-refresh-workspaces",
+                  "icon": "⟳",
+                  "tooltip": "Refresh the workspace list"
                 }
               ],
               "components": [

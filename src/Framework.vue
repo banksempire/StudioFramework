@@ -32,11 +32,13 @@ import { findTile } from './workspace/tree';
 import {
   WORKSPACE_IMPORT_UTILITY,
   WORKSPACE_ITEM_ACTION,
+  WORKSPACE_REFRESH_UTILITY,
   WORKSPACE_SAVE_UTILITY,
   bindWorkspaceManager,
   deleteWorkspace,
   handleWorkspaceImportUtility,
   handleWorkspaceItemAction,
+  handleWorkspaceRefreshUtility,
   handleWorkspaceSaveUtility,
   overwriteWorkspace,
   renameWorkspace,
@@ -513,6 +515,7 @@ function onPanelUtility(subId: string, utilityId: string, itemId?: string) {
   }
   if (utilityId === WORKSPACE_SAVE_UTILITY && handleWorkspaceSaveUtility()) return;
   if (utilityId === WORKSPACE_IMPORT_UTILITY && handleWorkspaceImportUtility()) return;
+  if (utilityId === WORKSPACE_REFRESH_UTILITY && handleWorkspaceRefreshUtility()) return;
   emit('action', { source: 'utility', subId, action: utilityId, payload: itemId });
 }
 
