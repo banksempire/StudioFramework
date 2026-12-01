@@ -176,6 +176,12 @@ const ICONS: Record<string, IconSpec> = {
   '←': {
     paths: [{ d: 'M19 12H5' }, { d: 'M12 19l-7-7 7-7' }],
   },
+  '⏹': {
+    paths: [{ d: 'M7 7h10v10H7z' }],
+  },
+  '⇄': {
+    paths: [{ d: 'M5 8h14' }, { d: 'M15 4l4 4-4 4' }, { d: 'M19 16H5' }, { d: 'M9 12l-4 4 4 4' }],
+  },
   '🗑': {
     paths: [
       { d: 'M3 6h18' },
