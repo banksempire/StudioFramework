@@ -1,6 +1,6 @@
 # StudioFramework — framework manual
 
-Task-specific manual. The workspace contract (ground rules, workflow, ports) lives in [`../agents.md`](../agents.md) and always applies. When this manual disagrees with the code, the code wins.
+Task-specific manual. The workspace contract (ground rules, workflow, ports) lives in [`../agents.md`](../agents.md) and always applies. When this manual disagrees with the code, the code wins. Direction changes for this repo go through SFEPs — `sfep/` proposal files, process in [`../wep/wep-0001.md`](../wep/wep-0001.md), debate on the forum (Scope and Backwards Compatibility name both consumers).
 
 ## Role and constraints
 
