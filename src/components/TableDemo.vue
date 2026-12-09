@@ -91,6 +91,28 @@ const jobColumns: TableColumn[] = [
   { key: 'window', label: 'Window', fixedWidth: 160, mobile: 'sub' },
 ];
 
+const serviceColumns: TableColumn[] = [
+  { key: 'id', label: 'Service', fixedWidth: 110, sortable: true },
+  { key: 'region', label: 'Region', fixedWidth: 80, sortable: true },
+  {
+    key: 'alive',
+    label: 'Alive',
+    fixedWidth: 70,
+    align: 'center',
+    filter: true,
+    excludedByDefault: [false],
+  },
+];
+
+const services = reactive([
+  { id: 'api', region: 'eu', alive: true },
+  { id: 'web', region: 'us', alive: true },
+  { id: 'db', region: 'eu', alive: true },
+  { id: 'queue', region: 'us', alive: false },
+]);
+
+const serviceRows = computed(() => services as Array<Record<string, unknown>>);
+
 function onColumns(cols: TableColumn[]) {
   state.widths = cols.map((c) => `${c.key}:${c.fixedWidth ?? 'auto'}`).join(' ');
 }
@@ -177,6 +199,10 @@ const fileRows = computed(() => files as Array<Record<string, unknown>>);
           </button>
         </template>
       </Table>
+    </div>
+    <div class="sf-table-demo-block sf-table-demo-block--seed">
+      <div class="sf-table-demo-caption">services — excludedByDefault seeds the Alive filter (clear it to reveal)</div>
+      <Table :columns="serviceColumns" :rows="serviceRows" row-key="id" pager="none" empty-text="No services." />
     </div>
     <div class="sf-table-demo-state">
       edits={{ state.edits }} · removed={{ state.removed || '—' }} · clicked={{ state.clicked || '—' }} ·

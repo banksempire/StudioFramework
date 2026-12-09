@@ -48,6 +48,15 @@ const sort = ref<{ key: string; dir: 'asc' | 'desc' } | null>(null);
 const queries = reactive<Record<string, string>>({});
 const globalQuery = ref('');
 const excluded = reactive<Record<string, string[]>>({});
+const seededDefaultExclusions = new Set<string>();
+function seedExcludedDefaults() {
+  for (const c of props.columns) {
+    if (seededDefaultExclusions.has(c.key) || c.excludedByDefault === undefined) continue;
+    seededDefaultExclusions.add(c.key);
+    if (c.excludedByDefault.length > 0) excluded[c.key] = c.excludedByDefault.map(valueText);
+  }
+}
+watch(() => props.columns, seedExcludedDefaults, { immediate: true });
 const openFilter = ref<string | null>(null);
 const colMenu = ref<{ key: string; x: number; y: number } | null>(null);
 const actionsWidth = ref<number | null>(null);

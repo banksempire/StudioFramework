@@ -9,4 +9,5 @@ export interface TableColumn {
   filter?: boolean | 'text' | 'select';
   align?: 'left' | 'right' | 'center';
   mobile?: 'lead' | 'title' | 'sub' | 'hidden';
+  excludedByDefault?: unknown[];
 }

@@ -497,6 +497,79 @@ const { ensureServer, openApp, makeReporter, finish } = require('./lib/ui-test.c
         )) === 0,
     );
 
+    const seedBlock = page.locator('.sf-table-demo-block--seed');
+    await seedBlock.waitFor({ state: 'visible', timeout: 5000 });
+    const seedRows = () =>
+      seedBlock.evaluate((block) =>
+        [...block.querySelectorAll('.sf-tbl-row')].map((r) => (r.textContent ?? '').trim()),
+      );
+    const seedDefault = await seedBlock.evaluate((block) => ({
+      rows: [...block.querySelectorAll('.sf-tbl-row')].map((r) => (r.textContent ?? '').trim()),
+      active: [...block.querySelectorAll('.sf-tbl-th--active')].map((t) => (t.textContent ?? '').trim()),
+    }));
+    report(
+      'excludedByDefault seeds the column filter: the default view hides the excluded values and marks the header active',
+      seedDefault.rows.length === 3 &&
+        seedDefault.rows.every((t) => !t.includes('queue')) &&
+        seedDefault.rows.every((t) => t.includes('true')) &&
+        seedDefault.active.length === 1 &&
+        seedDefault.active[0]?.includes('Alive'),
+      JSON.stringify(seedDefault),
+    );
+
+    await seedBlock.locator('.sf-tbl-th', { hasText: 'Alive' }).locator('.sf-tbl-hbtn').click();
+    await seedBlock.locator('.sf-tbl-pop').waitFor({ state: 'visible', timeout: 3000 });
+    const seedPop = await seedBlock.evaluate((block) => {
+      const pop = block.querySelector('.sf-tbl-pop');
+      return {
+        values: pop
+          ? [...pop.querySelectorAll('.sf-tbl-chk-val')]
+              .map((el) => (el.textContent ?? '').trim())
+              .filter((t) => t !== '(Select all)')
+          : [],
+        checked: pop ? [...pop.querySelectorAll('.sf-tbl-chk input')].map((el) => el.checked) : [],
+      };
+    });
+    report(
+      'the seeded popover lists the stringified values with the excluded one unchecked',
+      JSON.stringify(seedPop.values) === JSON.stringify(['true', 'false']) &&
+        seedPop.checked.length === 3 &&
+        seedPop.checked[0] === false &&
+        seedPop.checked[1] === true &&
+        seedPop.checked[2] === false,
+      JSON.stringify(seedPop),
+    );
+
+    await seedBlock.locator('.sf-tbl-pop-clear').click();
+    await delay(150);
+    const seedCleared = await seedBlock.evaluate((block) => ({
+      rows: [...block.querySelectorAll('.sf-tbl-row')].map((r) => (r.textContent ?? '').trim()),
+      active: block.querySelectorAll('.sf-tbl-th--active').length,
+    }));
+    report(
+      'clearing the seeded filter reveals the excluded values and stays cleared (the seed never re-applies on its own)',
+      seedCleared.rows.length === 4 &&
+        seedCleared.rows.some((t) => t.includes('queue')) &&
+        seedCleared.active === 0,
+      JSON.stringify(seedCleared),
+    );
+
+    const seedChk = (label) =>
+      seedBlock.locator('.sf-tbl-chk').filter({ hasText: label }).first().locator('input');
+    await seedChk('true').click();
+    await delay(150);
+    const seedRetoggle = await seedRows();
+    report(
+      're-toggling re-applies the exclusion (unchecking a value hides its rows again)',
+      seedRetoggle.length === 1 && seedRetoggle[0].includes('queue'),
+      JSON.stringify(seedRetoggle),
+    );
+    await seedChk('true').click();
+    await delay(150);
+    report('re-checking restores the full set again', (await seedBlock.locator('.sf-tbl-row').count()) === 4);
+    await page.mouse.click(400, 10);
+    await delay(100);
+
     const daysHead = page.locator('.sf-table-demo-block:first-child .sf-tbl-th', { hasText: 'Days' });
     const headBox = await daysHead.boundingBox();
     const handleX = headBox.x + headBox.width - 1;
