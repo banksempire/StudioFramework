@@ -2153,6 +2153,9 @@ body.sf-dragging-row * {
   position: fixed;
   z-index: 1210;
   min-width: 180px;
+  max-height: 60vh;
+  overflow-y: auto;
+  overflow-x: hidden;
   background: var(--sf-bg-lighter);
   border: 1px solid var(--sf-border);
   border-radius: var(--sf-radius);

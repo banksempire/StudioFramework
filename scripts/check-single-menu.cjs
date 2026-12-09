@@ -51,10 +51,24 @@ const { ensureServer, makeReporter, finish } = require('./lib/ui-test.cjs');
   await page.mouse.click(rcPoint.x + 40, rcPoint.y + rcPoint.height / 2, { button: 'right' });
   await page.waitForTimeout(300);
   const menuBox = await page.locator('.sf-sm-menu').boundingBox();
+  const menuClamp = await page.evaluate(() => {
+    const menu = document.querySelector('.sf-sm-menu');
+    if (!menu) return null;
+    const style = getComputedStyle(menu);
+    return { overflowY: style.overflowY, maxHeight: style.maxHeight };
+  });
   report(
     'right-click opens a single-level option menu at the cursor',
     !!menuBox && menuBox.x >= rcPoint.x - 20 && menuBox.y >= rcPoint.y - 20,
     `row=(${rcPoint.x},${rcPoint.y}) menu=(${menuBox?.x},${menuBox?.y})`,
+  );
+  report(
+    'single-menu panels clamp long option lists (max-height + scroll)',
+    menuClamp !== null &&
+      menuClamp.overflowY === 'auto' &&
+      menuClamp.maxHeight.endsWith('px') &&
+      Number(menuClamp.maxHeight.slice(0, -2)) <= 0.6 * 900 + 1,
+    JSON.stringify(menuClamp),
   );
   report(
     'menu lists exactly the 3 options (flat, no sub-level)',
