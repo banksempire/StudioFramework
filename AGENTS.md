@@ -34,7 +34,8 @@ Layout-authoring facts: form fields share a row via `line`/`span`; `rightPanels`
 - `components: []` is illegal for H2 and H3 alike; every section carries at least one entry (leaf or nested H3).
 - An H3 declares `heading: 3`, may not set `height`, and cannot contain further sections. H2 `heading` is always 2.
 - Every panel has at least one H1; every H1 has at least one H2.
-- Popups follow the same shape one level shallower: `PopupH2` carries `fields` (optional when a `list: { bind }` component is bound instead) plus an optional `h3: PopupH3[]` nesting list — there is no heading flag. Every `PopupAction` declares `close` explicitly: `true` has the framework dismiss the dialog after emitting the action; `false` means the consumer's action handler owns closing (form submits stay open on validation/API errors and close on success). 
+- Popups follow the same shape one level shallower: `PopupH2` carries `fields` (optional when a `list: { bind }` component is bound instead) plus an optional `h3: PopupH3[]` nesting list — there is no heading flag. Every `PopupAction` declares `close` explicitly: `true` has the framework dismiss the dialog after emitting the action; `false` means the consumer's action handler owns closing (form submits stay open on validation/API errors and close on success).
+
 ### Component registration guard
 
 `type: "component"` keys resolve only against framework-registered built-ins
@@ -49,7 +50,7 @@ Components in JSON-defined layouts — panel and dialog forms alike, desktop and
 
 ## Tab resource protocol
 
-Tab content that holds external resources (streams, engines, caches) implements the resource protocol instead of self-watching tab state (the law: SFEP-0003; pinned by `check:tabresources`; demo: `components/ResourceDemo.vue`):
+Tab content that holds external resources (streams, engines, caches) implements the resource protocol instead of self-watching tab state — registered via `useTabResources({ … })` from `composables/tabResources.ts` during setup (the law: SFEP-0003; pinned by `check:tabresources`; demo: `components/ResourceDemo.vue`):
 
 - `_on_tab_open_request_resources()` — called by the engine when the tab object registers (one call per open; tile moves never re-fire it).
 - `_on_tab_close_release_resources()` — called exactly once per tab-object death, also as the safety net when a mounted instance unmounts without `closeTab`; implementations must be idempotent.
@@ -78,7 +79,7 @@ Limitations: popup panel/dock ui state starts at defaults per popup and is not p
 
 ## Workspace management
 
-Saved workspaces are a framework-level feature (`workspace/manager.ts`) shipped as the `workspaces` builtin (`src/layout/builtins.json`; default-enable/opt-out: the Layout file section; the law: SFEP-0005). The canonical app (icon 🗂, the 💾 Save utility, a `banner` bound to `workspace-banner`, a `list` bound to `workspace-list`) lives in the framework, so every consumer renders the identical docker app. Rows carry relative-time meta, a tabs/tiles/windows summary and row options (Load, Overwrite with current, Rename, Delete — Overwrite and Delete confirm first, the dialog opening in the window that raised the action). The framework registers both panel-data binds and intercepts the row actions (`sf-workspace`) and the save utility (`sf-save-workspace`) internally — they never reach the embedder's `action` handler. The list is lazy: with the builtin absent from the layout, the manager never touches the storage backend.
+Saved workspaces are a framework-level feature (`workspace/manager.ts`) shipped as the `workspaces` builtin (`src/layout/builtins.json`; default-enable/opt-out: the Layout file section; the law: SFEP-0005). The canonical app (icon 🗂, the 💾 Save utility, a `banner` bound to `workspace-banner`, a `list` bound to `workspace-list`) lives in the framework, so every consumer renders the identical docker app. Rows carry relative-time meta, a tabs/tiles/windows summary and row options (Load, Overwrite with current, Rename, Delete, Export to file — Overwrite and Delete confirm first, the dialog opening in the window that raised the action). The framework registers both panel-data binds and intercepts the row actions (`sf-workspace`) and the save utility (`sf-save-workspace`) internally — they never reach the embedder's `action` handler. The list is lazy: with the builtin absent from the layout, the manager never touches the storage backend.
 
 - Saving captures `api.capture()` and loading calls `api.apply(snapshot)` — the exact code paths behind browser-refresh survival, so a saved workspace is by construction the refresh-survivable state. Accumulating in-memory data (engines, ring buffers) lives in tab content components, never in `props`, and is never captured.
 - Storage is pluggable: `registerWorkspaceStorage(storage)` (async CRUD over `WorkspaceMeta`/`WorkspaceSnapshot`) replaces the built-in localStorage backend; embedders register a backend provider so saved workspaces are shared by every frontend.
