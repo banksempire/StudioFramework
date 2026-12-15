@@ -23,7 +23,9 @@ Task-specific manual. The workspace contract (ground rules, workflow, ports) liv
 
 ## Layout file
 
-`src/layout/framework.layout.json` is loaded at startup; `doc/framework.layout.json` is a static review copy, **NOT** loaded.
+`src/layout/framework.layout.json` is loaded at startup (the live file in git is the single home; the former static review copy under `doc/` was removed with that directory in the 2026-12 docs sweep).
+
+Layout-authoring facts: form fields share a row via `line`/`span`; `rightPanels` are keyed by the panel's `content` (falling back to `id`); `workspace.emptyContent` names the empty-state tab; status items may carry `component`/`bind`/`props` (label optional when `component` is set).
 
 ### Section hierarchy rules (enforced by the loader, fail-quick at startup)
 
@@ -99,6 +101,10 @@ Saved workspaces are a framework-level feature (`workspace/manager.ts`). The doc
 ## Terminology (used across both repos)
 
 "panel" not "sidebar"; "RightPanel" not "PropertyPanel"; Workspace = central box; Tile = split-tree node; Tab = items in a tile; the whole UI shell = the **"framework"** (not "app"); each icon on the Docker bar = an **"app"** (not "tag" / "docker icon").
+
+**SingleMenu** is a shared row component both consumers embed: right-click (contextmenu) opens the row's options menu — the app owns the row affordances; swipe gestures are removed (suite-pinned) and touch long-press is suppressed.
+
+The workspace host-facing API: `setNewTabHandler`, `setWindowStateProvider`, `setPanelStateProvider`, `persistNow`.
 
 ## Debug mode
 
