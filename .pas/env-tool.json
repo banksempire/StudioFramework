@@ -1,0 +1,7 @@
+{
+  "sandbox": {
+    "image": "sf-pas-dev:latest",
+    "memory": "8g"
+  },
+  "nodeModules": true
+}
