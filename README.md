@@ -415,4 +415,4 @@ create a new theme, override these variables:
 ## Documentation
 
 - [AGENTS.md](AGENTS.md) — the framework manual: role and constraints, layout rules, tab resource protocol and instance rule, auxiliary windows, workspace management, terminology
-- [sfep/index.md](sfep/index.md) — the SFEP series: the design decisions behind the declarative UI (SFEP-0002), the multi-tile workspace (SFEP-0003), auxiliary windows (SFEP-0004) and durable workspaces (SFEP-0005)
+- [references/enhancement-proposals/index.md](references/enhancement-proposals/index.md) — the SFEP series: the design decisions behind the declarative UI (SFEP-0002), the multi-tile workspace (SFEP-0003), auxiliary windows (SFEP-0004) and durable workspaces (SFEP-0005)
