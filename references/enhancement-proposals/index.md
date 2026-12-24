@@ -1,6 +1,6 @@
 # SFEP — Series Index
 
-SFEP (StudioFramework Enhancement Proposal) is the series for direction changes in the StudioFramework repository — the generic, data-driven IDE shell both consumers (pi-agent-studio, quant-studio) build on. Each proposal is one PEP-style markdown file, `sfep/sfep-NNNN.md`, stored in this directory. The convention — what an EP is, its form, lifecycle and landing, and where every fact lives — is [`sfep-0000.md`](sfep-0000.md).
+SFEP (StudioFramework Enhancement Proposal) is the series for direction changes in the StudioFramework repository — the generic, data-driven IDE shell both consumers (pi-agent-studio, quant-studio) build on. Each proposal is one PEP-style markdown file, `sfep-NNNN.md`, stored in this directory, `references/enhancement-proposals/`. The convention — what an EP is, its form, lifecycle and landing, and where every fact lives — is [`sfep-0000.md`](sfep-0000.md).
 
 ## Index
 
