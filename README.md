@@ -128,7 +128,7 @@ all data in that file. The Vue components are generic renderers.
 
 - Icons: unicode char (`"📁"`) or image (`{ "type": "image", "url": "/x.svg" }`)
 - Invalid layout → clear error at startup: `framework.layout.json: <path>: <message>`
-- Full schema: the live file, [`src/layout/framework.layout.json`](src/layout/framework.layout.json), is the single home of the layout definition — there is no review copy; the loader validates the hierarchy at startup ([rules](AGENTS.md#section-hierarchy-rules-enforced-by-the-loader-fail-quick-at-startup)).
+- Full schema: the live file, [`src/layout/framework.layout.json`](src/layout/framework.layout.json), is the single home of the layout definition — there is no review copy; the loader validates the hierarchy at startup ([rules](references/agents/layout-rules.md#section-hierarchy-rules-enforced-by-the-loader-fail-quick-at-startup)).
 
 ## Getting Started
 
@@ -251,7 +251,7 @@ to this same component.
 
 Panel vocabulary (one button type, `bind`, the `component` escape hatch) and sizing:
 the framework manual — [role and constraints](AGENTS.md#role-and-constraints),
-[component sizing](AGENTS.md#component-sizing).
+[component sizing](references/agents/layout-rules.md#component-sizing).
 
 ### DockerPanel
 
@@ -328,7 +328,7 @@ strip to reorder/insert, or into the content area to move. Sizes stay
 proportional while the workspace resizes and only break at min sizes. The
 top-right tile's tab strip also hosts □ "merge all tiles" and ⇔ "evenly
 space" buttons (shown when there are multiple root groups). The saved-workspace
-model and the host-facing API: [Workspace management](AGENTS.md#workspace-management).
+model and the host-facing API: [Workspace management](references/agents/workspace-management.md#workspace-management).
 
 ### StatusBar
 
@@ -414,5 +414,5 @@ create a new theme, override these variables:
 
 ## Documentation
 
-- [AGENTS.md](AGENTS.md) — the framework manual: role and constraints, layout rules, tab resource protocol and instance rule, auxiliary windows, workspace management, terminology
+- [AGENTS.md](AGENTS.md) — the framework manual: role and constraints, dev server and ports, scripts, terminology — and its theme references under `references/agents/`: [layout rules](references/agents/layout-rules.md), [tabs](references/agents/tabs.md), [auxiliary windows](references/agents/auxiliary-windows.md), [workspace management](references/agents/workspace-management.md), [features](references/agents/features.md)
 - [references/enhancement-proposals/index.md](references/enhancement-proposals/index.md) — the SFEP series: the design decisions behind the declarative UI (SFEP-0002), the multi-tile workspace (SFEP-0003), auxiliary windows (SFEP-0004) and durable workspaces (SFEP-0005)
