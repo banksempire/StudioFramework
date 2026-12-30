@@ -6,7 +6,7 @@ SFEP (StudioFramework Enhancement Proposal) is the series for direction changes 
 
 | Number | Title | Status | Type |
 |---|---|---|---|
-| 0000 | The StudioFramework documentation convention | wip | process |
+| 0000 | The StudioFramework documentation convention | accepted | process |
 | 0001 | Adopt the StudioFramework charter | accepted | process |
 | 0002 | Adopt the declarative UI system | accepted | standards |
 | 0003 | Make the workspace multi-tile multi-tab | accepted | standards |
