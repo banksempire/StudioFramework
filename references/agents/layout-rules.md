@@ -1,5 +1,9 @@
 # Layout rules
 
+## Panel vocabulary and bind
+
+Panel components are `text | input | button | buttonRow | tree | keyValueList | list | form | header | banner | table | component` (shape in `src/types/panel.ts`). One button type covers all click intents: without `items` a click emits its `action`; with `items` (inline or `bind`-supplied) it opens a menu and emits `action` with the chosen item. Every type except `component` accepts `bind` — a key registered via `registerPanelData(key, getter)` whose reactive value supplies the content (the viewmodel); user gestures funnel to the app as panel actions (framework emits, app handles). The faceted table filter pipeline is pinned by `check:table`.
+
 ## Layout file
 
 `src/layout/framework.layout.json` is loaded at startup (the live file in git is the single home).
